@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q Cloud</title>
+<meta name="theme-color" content="#1f5eff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1f5eff;--blue2:#4d80ff;--sun:#ffd24a;--ink:#0b1020;--mute:#46506b;--line:#dfe5f5;--soft:#f2f5ff;--bg:#f7f9ff;--red:#c62828}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{font:16px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif;margin:0}
+button,input,select{font:inherit}
+button{cursor:pointer}
+input:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.screen{display:none;min-height:100vh;min-height:100dvh}
+.screen.on{display:flex}
+.center{flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;background:var(--blue);color:#fff;text-align:center}
+.card{width:100%;max-width:440px;background:#fff;color:var(--ink);border-radius:28px;padding:28px 24px;display:flex;flex-direction:column;gap:14px;text-align:left}
+.btn{height:52px;border-radius:14px;border:0;background:var(--blue);color:#fff;font-weight:600;padding:0 18px}
+.btn.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.btn.soft{background:#e6ecff;color:var(--blue)}
+.btn.danger{background:#fde8e8;color:#b3261e}
+.btn.google{background:#fff;color:var(--ink);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;gap:10px}
+.btn:disabled{opacity:.6;cursor:wait}
+label{font-weight:600;font-size:14px}
+.field{height:52px;border-radius:14px;border:2px solid var(--line);padding:0 16px;font-size:16px;width:100%;background:#fff}
+.pin{text-align:center;letter-spacing:16px;font:700 24px 'Space Grotesk',sans-serif}
+.hint{font-size:13px;color:#6a7390}
+.err{color:var(--red);font-size:14px;min-height:0}
+.err:empty{display:none}
+.logo{width:120px;height:120px;border-radius:34px;background:#fff;display:flex;align-items:center;justify-content:center}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes load{from{width:0}to{width:100%}}
+.pop{animation:pop .7s ease-out both}
+.bar{width:160px;height:6px;border-radius:99px;background:var(--blue2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sun);animation:load 2s linear both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* app shell */
+#app{flex-direction:column;background:var(--bg)}
+header{background:var(--blue);color:#fff;padding:10px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px}
+.brand{display:flex;align-items:center;gap:8px;font:700 22px 'Space Grotesk',sans-serif;color:#fff;text-decoration:none;min-height:44px}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav button{border:0;background:transparent;color:#fff;height:44px;padding:0 14px;border-radius:12px;font-weight:600}
+nav button[aria-current=page]{background:var(--sun);color:var(--ink)}
+main{width:100%;max-width:760px;margin:0 auto;padding:20px}
+.hero{background:var(--blue);color:#fff;border-radius:24px;padding:22px}
+.avatar{width:70px;height:70px;border-radius:50%;border:3px solid #fff;background:#fff;color:var(--blue);display:flex;align-items:center;justify-content:center;font:700 28px 'Space Grotesk',sans-serif;overflow:hidden;flex:none}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.meter{height:12px;border-radius:99px;background:var(--blue2);overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;background:var(--sun);border-radius:99px}
+.box{background:#fff;border-radius:18px;padding:4px 16px;margin-top:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #eef1fa}
+.row:last-child{border-bottom:0}
+.row .k{font-size:13px;color:#6a7390}
+.row .v{font-weight:500;overflow-wrap:anywhere}
+.chip{height:40px;padding:0 16px;border-radius:99px;border:2px solid var(--line);background:#fff;font-weight:600;font-size:14px}
+.chip[aria-checked=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+h3.sec{margin:22px 0 0;font-size:20px}
+.notice{background:#fff7d6;border-radius:14px;padding:12px 14px;font-size:14px;color:#3a3210;margin-top:14px}
+dialog{border:0;border-radius:22px;padding:20px;width:min(440px,calc(100% - 32px))}
+dialog::backdrop{background:rgba(11,16,32,.55)}
+.plan{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border-radius:18px;border:2px solid var(--line);background:#fff;color:var(--ink);margin-top:10px}
+.plan[aria-pressed=true]{border-color:var(--blue);background:#eef3ff}
+.plan .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center}
+.plan[aria-pressed=true] .dot{border-color:var(--blue)}
+.plan[aria-pressed=true] .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.tag{font-size:12px;font-weight:600;border-radius:99px;padding:2px 10px;white-space:nowrap}
+.pending{background:#ffe7a3}.approved{background:#cdf5df}.rejected{background:#fde8e8;color:#b3261e}
+.wa{background:#1f9d55;color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;max-width:calc(100% - 40px);text-align:center;z-index:9;display:none}
+.toast.on{display:block}
+</style>
+</head>
+<body>
+
+<!-- 1. Splash -->
+<section id="splash" class="screen center on" aria-label="Opening Q Cloud">
+  <div class="pop" style="display:flex;flex-direction:column;align-items:center;gap:14px">
+    <div class="logo"><svg width="80" height="80" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="13" fill="none" stroke="#1f5eff" stroke-width="4"/><path d="M24 24l7 7" stroke="#ffb800" stroke-width="4" stroke-linecap="round"/></svg></div>
+    <h1 style="font-size:44px">Q Cloud</h1>
+  </div>
+  <div class="bar" role="progressbar" aria-label="Loading"><i></i></div>
+</section>
+
+<!-- 2. Login -->
+<section id="login" class="screen center" aria-label="Login">
+  <svg width="72" height="72" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="13" fill="none" stroke="#fff" stroke-width="4"/><path d="M24 24l7 7" stroke="#ffd24a" stroke-width="4" stroke-linecap="round"/></svg>
+  <h1 style="font-size:40px">Q Cloud</h1>
+  <p style="margin:0;color:#dfe7ff">Your files, safe in the cloud. 2 GB free for everyone.</p>
+  <div class="card">
+    <h2 style="font-size:24px">Login or sign up</h2>
+    <p class="hint" style="margin:0">Use your Gmail. Google checks it is really yours, so you don't need a separate password.</p>
+    <button id="googleBtn" class="btn google" type="button">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z" fill="#4285F4"/><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z" fill="#34A853"/><path d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2z" fill="#FBBC05"/><path d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.7 9.4 6 12 6z" fill="#EA4335"/></svg>
+      Continue with Gmail
+    </button>
+    <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--mute)"><input id="agree" type="checkbox" checked style="width:20px;height:20px;margin:1px 0 0;accent-color:#1f5eff;flex:none">I agree to the Terms of Service and Privacy Policy</label>
+    <div id="loginErr" class="err" role="alert"></div>
+  </div>
+</section>
+
+<!-- 3. First-time setup -->
+<section id="setup" class="screen" style="flex-direction:column;align-items:center;padding:24px;background:var(--bg)" aria-label="Set up account">
+  <div class="card" style="margin-top:4vh">
+    <h2 style="font-size:28px">Set up your account</h2>
+    <p class="hint" style="margin:0" id="setupFor"></p>
+    <label for="sName">Your name</label>
+    <input id="sName" class="field" autocomplete="name" placeholder="e.g. Rahul Sharma" style="margin-top:-8px">
+    <label for="sUser">Username</label>
+    <input id="sUser" class="field" autocomplete="username" placeholder="rahul_07" style="margin-top:-8px">
+    <div class="hint" style="margin-top:-8px">3 to 20 small letters, numbers or _</div>
+    <label for="sPin">Create a 4-digit PIN</label>
+    <input id="sPin" class="field pin" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="••••" style="margin-top:-8px">
+    <label for="sPin2">Type the PIN again</label>
+    <input id="sPin2" class="field pin" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="••••" style="margin-top:-8px">
+    <div id="setupErr" class="err" role="alert"></div>
+    <button id="setupBtn" class="btn" type="button">Create my account</button>
+    <button class="btn soft logoutBtn" type="button">Use a different Gmail</button>
+  </div>
+</section>
+
+<!-- 4. PIN lock -->
+<section id="lock" class="screen center" aria-label="Enter PIN">
+  <div class="card" style="align-items:center;text-align:center">
+    <div id="lockAvatar" class="avatar" style="border-color:#1f5eff;background:#1f5eff;color:#fff"></div>
+    <h2 id="lockHi" style="font-size:26px">Hi</h2>
+    <p style="margin:0;color:var(--mute)">Enter your 4-digit PIN to open Q Cloud</p>
+    <label for="lockPin" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">4-digit PIN</label>
+    <input id="lockPin" class="field pin" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password" placeholder="••••" style="width:200px;height:60px;border-color:#1f5eff">
+    <div id="lockErr" class="err" role="alert"></div>
+    <button id="unlockBtn" class="btn" type="button" style="width:100%">Unlock</button>
+    <button id="forgotBtn" class="btn soft" type="button" style="width:100%">Forgot PIN? Verify with Gmail</button>
+    <button class="btn logoutBtn" type="button" style="background:none;color:#6a7390;height:40px">Not you? Log out</button>
+  </div>
+</section>
+
+<!-- 5. App -->
+<section id="app" class="screen" aria-label="Q Cloud">
+  <header>
+    <span class="brand"><svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="13" fill="none" stroke="#fff" stroke-width="4"/><path d="M24 24l7 7" stroke="#ffd24a" stroke-width="4" stroke-linecap="round"/></svg>Q Cloud</span>
+    <nav aria-label="Main">
+      <button type="button" data-tab="home" aria-current="page">Home</button>
+      <button type="button" data-tab="plans">Plans</button>
+      <button type="button" data-tab="account">Account</button>
+      <button type="button" data-tab="admin" id="adminTab" hidden>Admin</button>
+    </nav>
+  </header>
+  <main>
+    <!-- Home -->
+    <div id="tab-home">
+      <div class="hero">
+        <div style="font-size:15px;color:#dfe7ff">Welcome back</div>
+        <button id="homeAvatar" class="avatar" type="button" aria-label="Open account" style="margin:8px 0"></button>
+        <div id="homeName" style="font:700 22px 'Space Grotesk',sans-serif;overflow-wrap:anywhere"></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:18px">
+          <div id="usedLabel" style="font:700 34px 'Space Grotesk',sans-serif">0 GB</div>
+          <div id="quotaLabel" style="color:#dfe7ff;white-space:nowrap">of 2 GB used</div>
+        </div>
+        <div class="meter"><i id="meterFill" style="width:1%"></i></div>
+        <div id="planLine" style="margin-top:8px;font-size:14px;color:#dfe7ff"></div>
+      </div>
+      <button id="homeUpgrade" class="btn" type="button" style="width:100%;margin-top:14px">Get more storage</button>
+      <div class="notice">File upload is coming in the next update. Your account, PIN and plan are saved and work on every device.</div>
+    </div>
+
+    <!-- Plans -->
+    <div id="tab-plans" hidden>
+      <div id="planPick">
+        <h2 style="font-size:28px">Choose a plan</h2>
+        <p class="hint" style="margin:4px 0 0">Pay once for the period. No auto-renew. Your files stay safe when a plan ends.</p>
+        <div id="planList"></div>
+        <button id="toPay" class="btn" type="button" style="width:100%;margin-top:16px">Continue</button>
+        <h3 class="sec">My payments</h3>
+        <div id="payHist" class="box"><p class="hint">No payments yet.</p></div>
+      </div>
+
+      <div id="payBox" hidden>
+        <button id="backPlans" class="btn soft" type="button" style="height:44px">← Back</button>
+        <h2 style="font-size:28px;margin-top:12px">Checkout</h2>
+        <div class="box" style="padding:4px 16px">
+          <div class="row"><span>Plan</span><b id="cPlan"></b></div>
+          <div class="row"><span>Validity</span><b id="cDays"></b></div>
+          <div class="row"><span>Total</span><b id="cAmt" style="font:700 22px 'Space Grotesk',sans-serif"></b></div>
+        </div>
+        <div class="box" style="padding:18px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
+          <b>Scan and pay with any UPI app</b>
+          <img id="cQr" alt="UPI QR code" width="240" height="240" style="border-radius:12px;border:1px solid var(--line)">
+          <div class="hint">The amount is filled in when you scan. Paying from this phone? Take a screenshot, then in your UPI app tap Scan and pick it from the gallery.</div>
+          <div style="width:100%;display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:14px;padding:10px 12px">
+            <div style="flex:1;text-align:left"><div class="hint">UPI ID</div><b style="overflow-wrap:anywhere">pratyushkum7979@fam</b></div>
+            <button id="copyUpi" class="btn" type="button" style="height:40px">Copy</button>
+          </div>
+        </div>
+        <div class="box" style="padding:18px;display:flex;flex-direction:column;gap:10px">
+          <b>After paying</b>
+          <label for="utr" style="font-weight:400;color:var(--mute)">Enter the 12-digit UTR / UPI reference number from your payment app</label>
+          <input id="utr" class="field" inputmode="numeric" maxlength="12" placeholder="e.g. 412345678901" style="letter-spacing:2px;font-weight:600">
+          <div id="payErr" class="err" role="alert"></div>
+          <button id="submitPay" class="btn" type="button">I have paid, submit</button>
+          <p class="hint" style="margin:0;text-align:center">We check every payment and start your plan, usually within 24 hours.</p>
+        </div>
+      </div>
+
+      <div id="payDone" hidden style="text-align:center;padding-top:30px">
+        <div style="width:90px;height:90px;border-radius:50%;background:var(--sun);margin:0 auto;display:flex;align-items:center;justify-content:center"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#0b1020" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></div>
+        <h2 style="font-size:28px;margin-top:14px">Payment submitted</h2>
+        <p style="color:var(--mute)">We got your UTR. Your plan starts as soon as we confirm the payment, usually within 24 hours.</p>
+        <div style="background:#e9fbef;border-radius:16px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:10px">
+          <b>One last step: send your UTR to us on WhatsApp</b>
+          <a id="waLink" class="btn wa" href="#" target="_blank" rel="noopener">Send UTR on WhatsApp</a>
+        </div>
+        <button id="doneHome" class="btn ghost" type="button" style="width:100%;margin-top:12px">Back to home</button>
+      </div>
+    </div>
+
+    <!-- Admin (only for the owner) -->
+    <div id="tab-admin" hidden>
+      <h2 style="font-size:28px">Pending payments</h2>
+      <p class="hint" style="margin:4px 0 0">Match each UTR and amount with your UPI app history before you approve.</p>
+      <button id="adminRefresh" class="btn soft" type="button" style="height:40px;margin-top:10px">Refresh</button>
+      <div id="adminList"></div>
+    </div>
+
+    <!-- Account -->
+    <div id="tab-account" hidden>
+      <h2 style="font-size:28px">Account</h2>
+      <div class="box" style="padding:20px 16px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center">
+        <div id="accAvatar" class="avatar" style="width:100px;height:100px;border-color:#1f5eff;background:#1f5eff;color:#fff;font-size:40px"></div>
+        <div id="accName" style="font:700 22px 'Space Grotesk',sans-serif"></div>
+        <div id="accEmail" style="color:var(--mute);font-size:14px;overflow-wrap:anywhere"></div>
+      </div>
+
+      <h3 class="sec">Profile</h3>
+      <div class="box">
+        <div class="row"><div><div class="k">Name</div><div class="v" id="rowName"></div></div><button class="btn soft" style="height:40px" type="button" data-edit="name">Change</button></div>
+        <div class="row"><div><div class="k">Username</div><div class="v" id="rowUser"></div></div><button class="btn soft" style="height:40px" type="button" data-edit="username">Change</button></div>
+        <div class="row"><div><div class="k">Gmail</div><div class="v" id="rowMail"></div></div><span class="hint">Log out and use another Gmail to switch</span></div>
+      </div>
+
+      <h3 class="sec">Security</h3>
+      <div class="box">
+        <div class="row"><div><div class="v">4-digit PIN</div><div class="k">Used to unlock Q Cloud</div></div><button class="btn soft" style="height:40px" type="button" data-edit="pin">Change PIN</button></div>
+        <div class="row" style="flex-direction:column;align-items:flex-start">
+          <div><div class="v">Auto-lock</div><div class="k">Ask for your PIN when Q Cloud is not used for</div></div>
+          <div id="lockOpts" role="radiogroup" aria-label="Auto-lock time" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+        </div>
+      </div>
+
+      <h3 class="sec">Help and support</h3>
+      <div class="box" style="padding:16px">
+        <div class="k">Support Gmail</div>
+        <div class="v">pratyushkumar76314@gmail.com</div>
+        <button id="copySupport" class="btn soft" type="button" style="height:40px;margin-top:10px">Copy email</button>
+      </div>
+
+      <button id="lockNow" class="btn ghost" type="button" style="width:100%;margin-top:22px">Lock now</button>
+      <button class="btn danger logoutBtn" type="button" style="width:100%;margin-top:10px">Log out</button>
+      <p class="hint" style="text-align:center">Q Cloud · version 1.0</p>
+    </div>
+  </main>
+</section>
+
+<dialog id="editDlg" aria-labelledby="editTitle">
+  <form id="editForm" method="dialog" style="display:flex;flex-direction:column;gap:12px">
+    <h3 id="editTitle" style="font-size:20px"></h3>
+    <div id="editFields" style="display:flex;flex-direction:column;gap:10px"></div>
+    <div id="editErr" class="err" role="alert"></div>
+    <div style="display:flex;gap:8px">
+      <button id="editSave" class="btn" type="submit" value="save">Save</button>
+      <button class="btn soft" type="button" id="editCancel">Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, reauthenticateWithPopup } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, writeBatch, serverTimestamp, collection, query, where, getDocs, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBJdHR8qkk19Lsurg_tDauD_Zfv8p-yPaU",
+  authDomain: "q-claud.firebaseapp.com",
+  projectId: "q-claud",
+  storageBucket: "q-claud.firebasestorage.app",
+  messagingSenderId: "527987794903",
+  appId: "1:527987794903:web:dda3d461e3724d71b52192",
+  measurementId: "G-1FPXEFKBQQ"
+};
+const SUPPORT = "pratyushkumar76314@gmail.com";
+const ADMIN = "pratyushkumar76314@gmail.com";
+const WHATSAPP = "919229411584";
+const UPI = "pratyushkum7979@fam";
+const PLANS = [
+  { id: "p100", gb: 100, days: 45, amount: 300, period: "1.5 months (45 days)", qr: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAkwAAAJMAQAAAAAgH8RuAAAFJ0lEQVR4Xu2dTW7jMAyFrcHsnRvM/Y+VG9gn0IDir9MUIJssCuZ96CJ1mhR6EEGJpKgxtzdx/nnTF23bhq/KA63yQKs80CoPtMoDrfJAqzzQKg+0ygOt8kCrPL9aq2Hctu0cNir6dVvv8oubvJYXzHoLm7gKv3oyvAMMMI9qtU9GDO22rO8c8072SG8cZH30vTv9zTzohX0ENlgEUzTPB2kVPNrVFY6xneTs5rHN+yDrU0d5+cgnafUyHzSvXqa9Vn+fSLQfYz/IIarX2/Y5zkEecJ9j275JZ7TXCgPMA63yPNFKnN2CN3y+Q2QPGDaMAcieB1rlaa+V+0H3buzszhVqYYe4z7Ef5hbH2hLSrvAiZHutMMA80CqPanVKjJNjMmSG/2jlKb8qEqvhvwkfWUD2PNAqT3utxA9ePNpJi895jrk8Hb9gr2dPvjhB2GCJ9vMKA8wjWmmOT5ygfH4ZIzlERh2fOEF1hfrPIHseaJWnvVYr97fSgsRK+VniT5KAh+QHOUvoP/wpzRLOo71WGGAeaFXAbJAtjvPvYm5snislQba2DNDtlKI1+sdknpA9D7TK014rj4tStHNt/YZmBmMqkJ5TdJQekulZekJjpIjJVGg/rzDAAubszOU9ODipVdM1qvk+q2GT5Sj8YAFM0TzttQr7QV6I8qaPLY4XpfrE0cWqOEHeEsIGC7SfVxhgAd8PWnDGqrK5Vo1/QrV2DOMEO4XseaBVnvZaXWIy7PI8QBpsMAZqWD6Li8IP1mk/rzDAPJqjP28SijHOG8Vh7IjECtRMrdmWyMxKGmpiA7LngVZ52mulO76w7/OVZ0xJsOPjJ9eEBfxgnfbzCgMsEEItkqy/JAo5CajZeTm9y6l5Thdamh77wQKYonnaa+WRz2hrFhcVr6cH5z0+Ez+IuGiZ9vMKAyxgq1D2aJah8FYVFhTlVSjXxmj+ArVqPwJTNE97rXwt6sn3tc70pjFWw2ZRU12dMmrF7bXCAPNAqwLuB0MqUNycloPqatM9oIRlYkgHNlgAUzRPe62CH9Q6GQt+Wv7965NntTTttcIA80CrAhYXvWQfdMfnR5muJ5jcKg3YYAFM0TwfoxW3TVsNRed9ndu1pjF37eJ7beUkz1fbw8XHaPUGoFWe9lpJnQwfXJJ+huFokhxZOgdVyKwiGWrupKecrMcFbLBI+3mFARaINduWfSCsHiYclo91MqgXfQFM0Tzttfrm3EQsg9EqtZiw8EOFyE38hPbzCgMsIH4w5AQ9ShNKQ2PlTDw04RdPICZTAFM0T3utHg8D+sozpOkvZ+ctZIp60Z/Tfl5hgAXMD8YGTb4xZP9obZ24rtt7yGhlKc7R18AUzdNeq0s/GWtmyN7QF6hqd3aMQhSMtom1aIH28woDLPBwdil2DY1XDT4cVooRVNSL1sEUzdNeq8t+0DaDfk4wdnla+HI0HLLAWrRI+3mFAeZRrR4v1RXo+t3bNv5NLoaRX9eFvHwZqBzjJSB7HmiV54O08kt11bJk97eq1+Sh5Q3X3RNXHT9Iq5eBVnnaa/XsHt7VUpuXmtZYm5ep0uhp3U5IPxch22uFAeaBVnmeacWpBy7GPsectBC1e2HsdkJeoPqtTJC9AKZonvZaPbuHVzsW8qUSYz/4EgqyTDVPesvaHq67emGDFdrPKwywgNVsC9ZVm9GO9xYptbvPLH2P3EQdTNE87bWyDr0vc7bXCgPMA63yQKs80CoPtMoDrfJAqzzQKg+0ygOt8kCrPP8BZ3DJodwrpBgAAAAASUVORK5CYII=" },
+  { id: "p200", gb: 200, days: 60, amount: 550, period: "2 months", tag: "Popular", qr: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAkwAAAJMAQAAAAAgH8RuAAAFDUlEQVR4Xu2dXW7sIAyF4eq+Jzvo/pfVHSQryBX4B8jMlY6n81B5zqcqSplOJY6wDLaBepU3cf550z8qpfBf4VArHGqFQ61wqBUOtcKhVjjUCoda4VArHGqF86u1qs5eylnL2X73p7S0n077qD+VXZp/dQffATuIQ61wTKvtEto3t6vuRd6vo/3qjc3o9tEyvkIbjMEhivNBWql9uZvr3q3u5vX2Zo/yMztEc4L0gyE+aFz9mPRa/X0q0XXuzfmJByyllnKdtfnHUkr/qG7HwxfTa8UO4lArnOc2KNany79mgLu864tY6B3KjkOtcNJrNWxwNqu6HWp05gfL1FLNP66WmF4rdhCHWuGYVj0QKgFPD8JIcGYEYUqpX61F1onLV7gejMEhipNeK/WDj3PL66zS2J49K3H1VaE8tX0hvVbsIA61CqD5BZteSpJCshIaBZWW7WoRUWf9+8ZB2XGoFU56rcwGxeVJ6mEzi5OkoZmeWOJIGk7vtMEg6ccVOxhgybOLWYnXs6eaXveDYqGzW2yNAv1gAA5RnPRaLbkJWe613N9txaftPT9oi0R/N9JrxQ7iUCucoZUsAz00eh1aJCNxUSkf9VWhFLPJ39AG43CI4qTXavGDrR7GtJEkoIdGtV2CpefePOa5N9vcDquZSa8VO4hDrQLM60GPuuiqUHKF8mN5Q18A6qSU68FX4BDFSa/V6ge3Q3J/pZeDuk8cCcHm9dqqsFeTai0N56Jx0o8rdjCARTXtK+b41MFZqkK9nqQO7SlLQsZF43CI4qTXyixIrKkb1EhPiH3NjX1G6tsMlxQGcxMB0o8rdjDA8INSCWMpQk8LDs8o+XrJ4Hv2kH7wFThEcdJrNfyg17149doIv0zm6fEZx8pp0mvFDuJQqwBP46L3IhkLkC6lpFK6ZodgcC4agUMUJ71Wk9dz1tpsL95+Urk9FbbRBiOkH1fsYIDhB22VJ5Y1XN689LO4zajfHpZL2XGoFU56rab14P9jnv7RjTERZc12jPTjih0MsJiVzEJ994Tju5k6Hkqdw6Sci0bgEMX5GK3kUF+xr+9Wm91KQy0/2N6/7dOrfaTH/H7NG3s/Rqs3QK1w0mv1sI/eymB0S6/v27UX94lzBp9z0SDpxxU7GOCWm5DpqO7V9QoZ27o7ZeRtysoc/StwiOKk12oKgUos9NnpMbeN80stzVgepteKHcShVgHc9DzeMjLv4gcfDrhQR+lxVD12hrLjUCuc9FotOfqxVXBaFS5T0+k8GT/xycKk6bViB3GoFc7Qqh1P8d3jn7J96azuBPVc3y/1gHp+hUdHefdZGA5RnPRa3e+bkOtd5IaXfsGEHufbb3vpJz5Np/76lt5Oeq3YQRxqFeBe++LH+dqhvqM+TSai8/Yl1ou+CIcoTnqtltzEEmaZjvb1JMUoJZ3OmeF6ME76ccUO4phW0z28erxhR084lJtfusH6raByGajuqedcNAaHKE56rdbchB+hNm0YnE+PuZeS2nlrrJMJkn5csYM4z+4A7UeGanDGgjASipEfC8u0m0CnC5soOw61wvlgrc7akhF9tlmrzTlPO3Z717sIec72S3zwuAqTXqsn9/DaJYO7XTPRozNyDb0IKAkLe5orTK8VO4hDrQLMNdu+DNTv27ZB31N/v5fQa7m5hzcGhyhOeq3ci/2YM71W7CAOtcKhVjjUCoda4VArHGqFQ61wqBUOtcKhVjj/ALOnnw3WRONGAAAAAElFTkSuQmCC" },
+  { id: "p500", gb: 500, days: 135, amount: 1000, period: "4.5 months", qr: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAkwAAAJMAQAAAAAgH8RuAAAFLElEQVR4Xu2dXW7jMAyErcW+Ozfo/Y/VG8Qn8II/oijXBUbbPBTMfFgErZN0oYEIkSJFtXN7EcefF/2hbdv4p3CoFQ61wqFWONQKh1rhUCscaoVDrXCoFQ61wvnVWrXgISPy19bkh6PJo6Nth36of+DyFQZxK/zqyfAKOECcrtV+GvHN9tjOp/xrH2d7yKu/dYgZns/ty1coOw61wnkjrcYa19r5qWufLohibtt2frb2cZrpmRnKu31ZVN5Iqx9DrXDKa/X3Vou2n+1oYm7b1vanOKL7KWapBviNfOW14gBxqBXOnQ3usvK563k8zqOd+qpRoax/8uvN/0DZcagVTnmthg0OszrauW266j1l4dMVUFZGlU3e0vVx2KlTXisOEIda4XStbM+zqZ3tsgnjjuhD90i70dn+jG+c5q8wHlyDUxSnvFa+Dk6+paYhTvE59VV/sFXPn/RfZ8prxQHiUKsFPCXRVzrJODzloXmhkYPwn4P8eeNJ2XGoFU55rdwGze7UlDTQs0ShJQ31iT9U0/MMRXpIG1yk/LziABfIphd2ZxaXF0RfH3tq3izR/3EdXIZTFKe8Vh4PtpxxkEzEQ56ETrZT2rdGLT3hGcNBea04QBxqtUDEgyMG1GDQF8HukYYLmj8fjit90UU4RXHKa5XiQfMtuwF66GdFpBoYjtfuhdq+TQ8by2vFAeJQqwWiVHssfLb2mT3axktUaNv+jJlef4vx4DqcojjvopWcj9B0vJtb3gvtldv+gThbEYl7zdqzZnuFd5lXr6C8VlM8aPblUV44nJaqiKxEWiXn2LC8VhwgDrVaYOQmelLesxJ2TClyED1VEfYYkSDjwXU4RXHKa5VzE1KiJhmH/RnHkywHYXpJ5XYkLPQz8sY4Q1FeKw4Qh1otMJXHWLVMevUdGNuHCae0H7qnL/q/cIrilNcqxYMaAA4Ps1ucB4m9gnSqkEkdLVgvukL5ecUB4ozzg3IqMCqx1cM0j9RKaMzz1KMTsg3qJwrjoL1A2XGoFU55rab8oBFJwClrbz5qz+PfwH3RBcrPKw5wgUvtWdTDXPzSSww4vjXS95Qdh1rhlNdqOsNrO5/Wx8mdT2sjYzul6oV6Cwt1VudC7vJacYA41GqB8CrV1noZdq+TyU+mM4YWOaY6UvqiK3CK4pTXasrRf61DGxUyvVRmFGkb4/Bvea04QBxqtUBEdp50sIPzqVXFpWZ7WjfDhNnLYg1OUZzyWs3rYM8PRheL24MSeX9m/Mx1cIHy84oDXGCcXboUbNuvX8hFpLnpE21wBU5RnPJa3ZybyK3VcnnMsD5lrJUeGJbXigPEoVY4U6/7tj8l3RB9tju5oah1ldFqbW862qHsONQKp7xWc71o2vwMH9UTEHaIKZqtGb2Qm3syi5SfVxzgAvcRX+8sOm2Tpu4x1w4z3Bddg1MU5120ypfq+l6ouprj9k9b8j6bdb2Iu3ql7aEn9N9Fq1dArXDKa9XjQb3vLB/U9dsG+6FdCwn1uIReRzgO80YX0vJacYA41GqBnKMPb3NEf5cIMXfC7/Ege1mswymKU16ruztAdV9Ur9yVhtt211K02vYThdbFwt5yymvFAeJQK5xv7sJOf8CTERYPSsMZWQvlYEVqfa9QdhxqhfNGWvkWaGoa45eBGn2LJjg/9cL6cT39G2n1Y6gVTnmtRq2akxpoj4NLt31H0+2EzE0sUn5ecYA4OaD7GQdlx6FWONQKh1rhUCscaoVDrXCoFQ61wqFWONQKp7xW/wAjv7t17S5bmwAAAABJRU5ErkJggg==" }
+];
+const rupee = (n) => "₹" + n.toLocaleString("en-IN");
+const fmtDate = (d) => d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const provider = new GoogleAuthProvider();
+provider.setCustomParameters({ prompt: "select_account" });
+
+const $ = (id) => document.getElementById(id);
+let user = null, profile = null, unlocked = false, splashDone = false, authReady = false;
+let lastActive = Date.now();
+
+/* ---------- helpers ---------- */
+function show(id) {
+  for (const s of document.querySelectorAll(".screen")) s.classList.toggle("on", s.id === id);
+}
+let toastT;
+function toast(msg) {
+  const t = $("toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2800);
+}
+const digitsOnly = (el, n) => el.addEventListener("input", () => { el.value = el.value.replace(/\D/g, "").slice(0, n); });
+const userOk = (u) => /^[a-z0-9_]{3,20}$/.test(u);
+const weakPin = (p) => /^(\d)\1{3}$/.test(p) || p === "1234" || p === "4321";
+async function hashPin(pin, salt) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(salt + ":" + pin));
+  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+const newSalt = () => Array.from(crypto.getRandomValues(new Uint8Array(16))).map((b) => b.toString(16).padStart(2, "0")).join("");
+function fmtGB(bytes) { const gb = bytes / 1073741824; return gb >= 10 ? Math.round(gb) + " GB" : gb >= 0.1 ? gb.toFixed(1) + " GB" : Math.round(bytes / 1048576) + " MB"; }
+function setAvatar(el) {
+  el.textContent = "";
+  const photo = user && user.photoURL;
+  if (photo) { const img = document.createElement("img"); img.src = photo; img.alt = ""; img.referrerPolicy = "no-referrer"; el.appendChild(img); }
+  else el.textContent = ((profile && profile.name) || (user && user.email) || "Q").charAt(0).toUpperCase();
+}
+function niceError(e) {
+  const c = (e && e.code) || "";
+  if (c.includes("popup-closed")) return "Login window was closed. Please try again.";
+  if (c.includes("network")) return "No internet. Check your connection and try again.";
+  if (c.includes("permission-denied")) return "Not allowed. Please log out and log in again.";
+  if (c.includes("unauthorized-domain")) return "This website address is not allowed in Firebase yet (Authorized domains).";
+  return "Something went wrong. Please try again.";
+}
+
+/* ---------- routing ---------- */
+function route() {
+  if (!splashDone || !authReady) return;
+  if (!user) { show("login"); return; }
+  if (!profile) { $("setupFor").textContent = "Signed in as " + user.email; show("setup"); return; }
+  if (!unlocked) { openLock(); return; }
+  renderApp(); show("app");
+}
+setTimeout(() => { splashDone = true; route(); }, 2000);
+
+/* ---------- login ---------- */
+$("googleBtn").addEventListener("click", async () => {
+  $("loginErr").textContent = "";
+  if (!$("agree").checked) { $("loginErr").textContent = "Please accept the Terms to continue."; return; }
+  $("googleBtn").disabled = true;
+  try { await signInWithPopup(auth, provider); }
+  catch (e) {
+    if ((e.code || "").includes("popup-blocked") || (e.code || "").includes("operation-not-supported")) { await signInWithRedirect(auth, provider); return; }
+    $("loginErr").textContent = niceError(e);
+  } finally { $("googleBtn").disabled = false; }
+});
+getRedirectResult(auth).catch((e) => { $("loginErr").textContent = niceError(e); });
+
+onAuthStateChanged(auth, async (u) => {
+  user = u; profile = null; unlocked = false;
+  if (u) {
+    try { const snap = await getDoc(doc(db, "users", u.uid)); profile = snap.exists() ? snap.data() : null; }
+    catch (e) { toast(niceError(e)); }
+  }
+  authReady = true; route();
+});
+
+for (const b of document.querySelectorAll(".logoutBtn")) b.addEventListener("click", async () => { await signOut(auth); toast("Logged out"); });
+
+/* ---------- setup ---------- */
+["sPin", "sPin2"].forEach((id) => digitsOnly($(id), 4));
+$("sUser").addEventListener("input", () => { $("sUser").value = $("sUser").value.toLowerCase().replace(/\s/g, ""); });
+$("setupBtn").addEventListener("click", async () => {
+  const err = (m) => { $("setupErr").textContent = m; };
+  err("");
+  const name = $("sName").value.trim(), uname = $("sUser").value.trim(), p1 = $("sPin").value, p2 = $("sPin2").value;
+  if (name.length < 2) return err("Please enter your name.");
+  if (!userOk(uname)) return err("Username must be 3 to 20 small letters, numbers or _ (no spaces).");
+  if (p1.length !== 4) return err("PIN must be 4 digits.");
+  if (weakPin(p1)) return err("Choose a harder PIN (not 1111 or 1234).");
+  if (p1 !== p2) return err("The two PINs do not match.");
+  $("setupBtn").disabled = true;
+  try {
+    const taken = await getDoc(doc(db, "usernames", uname));
+    if (taken.exists()) return err("This username is taken. Try another one.");
+    const salt = newSalt();
+    const data = {
+      name, username: uname, email: user.email,
+      pinSalt: salt, pinHash: await hashPin(p1, salt),
+      plan: "free", quotaGB: 2, usedBytes: 0, expiry: null,
+      lockAfter: 600, createdAt: serverTimestamp()
+    };
+    const batch = writeBatch(db);
+    batch.set(doc(db, "usernames", uname), { uid: user.uid });
+    batch.set(doc(db, "users", user.uid), data);
+    await batch.commit();
+    profile = data; unlocked = true; lastActive = Date.now();
+    toast("Welcome to Q Cloud, " + name.split(" ")[0]);
+    route();
+  } catch (e) { err(niceError(e)); }
+  finally { $("setupBtn").disabled = false; }
+});
+
+/* ---------- lock ---------- */
+digitsOnly($("lockPin"), 4);
+function openLock() {
+  setAvatar($("lockAvatar"));
+  $("lockHi").textContent = "Hi, " + ((profile && profile.name) || "there").split(" ")[0];
+  $("lockPin").value = ""; $("lockErr").textContent = "";
+  show("lock"); setTimeout(() => $("lockPin").focus(), 50);
+}
+async function tryUnlock() {
+  const pin = $("lockPin").value;
+  if (pin.length !== 4) { $("lockErr").textContent = "Enter all 4 digits."; return; }
+  if ((await hashPin(pin, profile.pinSalt)) !== profile.pinHash) { $("lockErr").textContent = "Wrong PIN. Try again."; $("lockPin").value = ""; return; }
+  unlocked = true; lastActive = Date.now(); route();
+}
+$("unlockBtn").addEventListener("click", tryUnlock);
+$("lockPin").addEventListener("keydown", (e) => { if (e.key === "Enter") tryUnlock(); });
+$("forgotBtn").addEventListener("click", async () => {
+  try {
+    await reauthenticateWithPopup(user, provider);
+    openEdit("newpin");
+  } catch (e) { $("lockErr").textContent = niceError(e); }
+});
+
+/* auto-lock */
+["pointerdown", "keydown", "scroll", "touchstart"].forEach((ev) => window.addEventListener(ev, () => { lastActive = Date.now(); }, { passive: true }));
+setInterval(() => {
+  if (unlocked && profile && profile.lockAfter > 0 && Date.now() - lastActive > profile.lockAfter * 1000) { unlocked = false; route(); }
+}, 1000);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && unlocked && profile && profile.lockAfter > 0 && Date.now() - lastActive > profile.lockAfter * 1000) { unlocked = false; route(); }
+});
+
+/* ---------- app ---------- */
+function renderApp() {
+  setAvatar($("homeAvatar")); setAvatar($("accAvatar"));
+  $("homeName").textContent = profile.name;
+  const exp = profile.expiry && profile.expiry.toDate ? profile.expiry.toDate() : null;
+  const paid = profile.plan !== "free" && exp && exp > new Date();
+  const qGB = paid ? profile.quotaGB : 2;
+  const quota = qGB * 1073741824, used = profile.usedBytes || 0;
+  $("usedLabel").textContent = fmtGB(used);
+  $("quotaLabel").textContent = "of " + qGB + " GB used";
+  $("meterFill").style.width = Math.max(1, Math.min(100, used / quota * 100)).toFixed(1) + "%";
+  $("planLine").textContent = paid ? profile.quotaGB + " GB plan · valid till " + fmtDate(exp)
+    : (profile.plan !== "free" && exp ? "Your plan ended on " + fmtDate(exp) + " · now on Free 2 GB" : "Free plan · 2 GB");
+  $("adminTab").hidden = !(user.email === ADMIN && user.emailVerified);
+  $("accName").textContent = profile.name; $("accEmail").textContent = user.email;
+  $("rowName").textContent = profile.name; $("rowUser").textContent = "@" + profile.username; $("rowMail").textContent = user.email;
+  const opts = [[10, "10 sec"], [600, "10 min"], [1800, "30 min"], [0, "Never"]];
+  const box = $("lockOpts"); box.textContent = "";
+  for (const [v, label] of opts) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.setAttribute("role", "radio");
+    b.setAttribute("aria-checked", String(profile.lockAfter === v)); b.textContent = label;
+    b.addEventListener("click", async () => {
+      try { await updateDoc(doc(db, "users", user.uid), { lockAfter: v }); profile.lockAfter = v; renderApp(); toast(v ? "Auto-lock after " + label : "Auto-lock turned off"); }
+      catch (e) { toast(niceError(e)); }
+    });
+    box.appendChild(b);
+  }
+}
+for (const b of document.querySelectorAll("nav button")) b.addEventListener("click", () => setTab(b.dataset.tab));
+function setTab(t) {
+  for (const b of document.querySelectorAll("nav button")) b.setAttribute("aria-current", b.dataset.tab === t ? "page" : "false");
+  for (const id of ["home", "plans", "account", "admin"]) $("tab-" + id).hidden = t !== id;
+  if (t === "plans") { showPayStep("pick"); renderPlans(); loadHistory(); }
+  if (t === "admin") loadAdmin();
+  window.scrollTo(0, 0);
+}
+$("homeAvatar").addEventListener("click", () => setTab("account"));
+$("lockNow").addEventListener("click", () => { unlocked = false; route(); });
+$("copySupport").addEventListener("click", async () => { try { await navigator.clipboard.writeText(SUPPORT); toast("Support email copied"); } catch (e) { toast(SUPPORT); } });
+
+/* ---------- edit dialog ---------- */
+const dlg = $("editDlg");
+let editKind = null;
+function field(id, label, opts = {}) {
+  const wrap = document.createElement("div"); wrap.style.cssText = "display:flex;flex-direction:column;gap:6px";
+  const l = document.createElement("label"); l.htmlFor = id; l.textContent = label;
+  const i = document.createElement("input"); i.id = id; i.className = "field" + (opts.pin ? " pin" : "");
+  if (opts.pin) { i.type = "password"; i.inputMode = "numeric"; i.maxLength = 4; digitsOnly(i, 4); }
+  if (opts.value) i.value = opts.value;
+  wrap.append(l, i); return wrap;
+}
+function openEdit(kind) {
+  editKind = kind; $("editErr").textContent = "";
+  const f = $("editFields"); f.textContent = "";
+  if (kind === "name") { $("editTitle").textContent = "Change name"; f.append(field("eName", "New name", { value: profile.name })); }
+  if (kind === "username") { $("editTitle").textContent = "Change username"; f.append(field("eUser", "New username", { value: profile.username })); }
+  if (kind === "pin") { $("editTitle").textContent = "Change PIN"; f.append(field("p0", "Current PIN", { pin: true }), field("p1", "New PIN", { pin: true }), field("p2", "New PIN again", { pin: true })); }
+  if (kind === "newpin") { $("editTitle").textContent = "Create a new PIN"; f.append(field("p1", "New PIN", { pin: true }), field("p2", "New PIN again", { pin: true })); }
+  dlg.showModal();
+}
+for (const b of document.querySelectorAll("[data-edit]")) b.addEventListener("click", () => openEdit(b.dataset.edit));
+$("editCancel").addEventListener("click", () => dlg.close());
+$("editForm").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const fail = (m) => { $("editErr").textContent = m; };
+  const ref = doc(db, "users", user.uid);
+  $("editSave").disabled = true;
+  try {
+    if (editKind === "name") {
+      const n = $("eName").value.trim(); if (n.length < 2) return fail("Please enter your name.");
+      await updateDoc(ref, { name: n }); profile.name = n; toast("Name updated");
+    }
+    if (editKind === "username") {
+      const u = $("eUser").value.trim().toLowerCase();
+      if (!userOk(u)) return fail("Username must be 3 to 20 small letters, numbers or _.");
+      if (u === profile.username) { dlg.close(); return; }
+      if ((await getDoc(doc(db, "usernames", u))).exists()) return fail("This username is taken.");
+      const batch = writeBatch(db);
+      batch.set(doc(db, "usernames", u), { uid: user.uid });
+      batch.delete(doc(db, "usernames", profile.username));
+      batch.update(ref, { username: u });
+      await batch.commit(); profile.username = u; toast("Username updated");
+    }
+    if (editKind === "pin" || editKind === "newpin") {
+      if (editKind === "pin" && (await hashPin($("p0").value, profile.pinSalt)) !== profile.pinHash) return fail("Current PIN is wrong.");
+      const p1 = $("p1").value, p2 = $("p2").value;
+      if (p1.length !== 4) return fail("PIN must be 4 digits.");
+      if (weakPin(p1)) return fail("Choose a harder PIN (not 1111 or 1234).");
+      if (p1 !== p2) return fail("The two PINs do not match.");
+      const salt = newSalt(), h = await hashPin(p1, salt);
+      await updateDoc(ref, { pinSalt: salt, pinHash: h }); profile.pinSalt = salt; profile.pinHash = h;
+      toast(editKind === "newpin" ? "New PIN saved" : "PIN changed");
+      if (editKind === "newpin") { unlocked = true; lastActive = Date.now(); }
+    }
+    dlg.close(); route();
+  } catch (e) { fail(niceError(e)); }
+  finally { $("editSave").disabled = false; }
+});
+
+/* ---------- plans & payment ---------- */
+let pick = "p200";
+digitsOnly($("utr"), 12);
+function showPayStep(step) {
+  $("planPick").hidden = step !== "pick"; $("payBox").hidden = step !== "pay"; $("payDone").hidden = step !== "done";
+  window.scrollTo(0, 0);
+}
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+function renderPlans() {
+  const box = $("planList"); box.textContent = "";
+  for (const p of PLANS) {
+    const b = el("button", "plan"); b.type = "button"; b.setAttribute("aria-pressed", String(p.id === pick));
+    const mid = el("div"); mid.style.flex = "1";
+    const t = el("div", "", p.gb + " GB"); t.style.font = "700 20px 'Space Grotesk',sans-serif";
+    mid.append(t, el("div", "hint", p.period));
+    const right = el("div"); right.style.textAlign = "right";
+    const pr = el("div", "", rupee(p.amount)); pr.style.font = "700 20px 'Space Grotesk',sans-serif";
+    right.append(pr);
+    if (p.tag) { const tg = el("span", "tag", p.tag); tg.style.background = "var(--sun)"; right.append(tg); }
+    b.append(el("span", "dot"), mid, right);
+    b.addEventListener("click", () => { pick = p.id; renderPlans(); });
+    box.append(b);
+  }
+  const sel = PLANS.find((p) => p.id === pick);
+  $("toPay").textContent = "Continue · " + sel.gb + " GB for " + rupee(sel.amount);
+}
+$("homeUpgrade").addEventListener("click", () => setTab("plans"));
+$("toPay").addEventListener("click", () => {
+  const p = PLANS.find((x) => x.id === pick);
+  $("cPlan").textContent = p.gb + " GB"; $("cDays").textContent = p.period; $("cAmt").textContent = rupee(p.amount);
+  $("cQr").src = p.qr; $("utr").value = ""; $("payErr").textContent = "";
+  showPayStep("pay");
+});
+$("backPlans").addEventListener("click", () => showPayStep("pick"));
+$("doneHome").addEventListener("click", () => setTab("home"));
+$("copyUpi").addEventListener("click", async () => { try { await navigator.clipboard.writeText(UPI); toast("UPI ID copied"); } catch (e) { toast(UPI); } });
+function waHref(p, utr) {
+  const text = "Q Cloud payment\nName: " + profile.name + "\nGmail: " + user.email + "\nPlan: " + p.gb + " GB · " + p.period +
+    "\nAmount: " + rupee(p.amount) + "\nUTR: " + utr;
+  return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text);
+}
+$("submitPay").addEventListener("click", async () => {
+  const fail = (m) => { $("payErr").textContent = m; };
+  const utr = $("utr").value, p = PLANS.find((x) => x.id === pick);
+  if (utr.length !== 12) return fail("Enter the 12-digit UTR number shown in your UPI app after paying.");
+  $("submitPay").disabled = true;
+  try {
+    await setDoc(doc(db, "payments", utr), {
+      uid: user.uid, email: user.email, name: profile.name, planId: p.id, gb: p.gb, days: p.days,
+      amount: p.amount, utr, status: "pending", createdAt: serverTimestamp()
+    });
+    $("waLink").href = waHref(p, utr);
+    showPayStep("done");
+  } catch (e) {
+    fail((e.code || "").includes("permission-denied") ? "This UTR number was already submitted. Check the number, or contact support." : niceError(e));
+  } finally { $("submitPay").disabled = false; }
+});
+async function loadHistory() {
+  const box = $("payHist");
+  try {
+    const snap = await getDocs(query(collection(db, "payments"), where("uid", "==", user.uid)));
+    const rows = snap.docs.map((d) => d.data()).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+    box.textContent = "";
+    if (!rows.length) { box.append(el("p", "hint", "No payments yet.")); return; }
+    for (const r of rows) {
+      const row = el("div", "row"), left = el("div");
+      left.append(el("div", "v", r.gb + " GB · " + rupee(r.amount)),
+        el("div", "k", (r.createdAt ? fmtDate(r.createdAt.toDate()) + " · " : "") + "UTR " + r.utr));
+      const label = r.status === "approved" ? "Approved" : r.status === "rejected" ? "Rejected" : "Pending";
+      const cls = r.status === "approved" ? "approved" : r.status === "rejected" ? "rejected" : "pending";
+      row.append(left, el("span", "tag " + cls, label)); box.append(row);
+    }
+  } catch (e) { box.textContent = ""; box.append(el("p", "err", niceError(e))); }
+}
+
+/* ---------- admin ---------- */
+$("adminRefresh").addEventListener("click", () => loadAdmin());
+async function loadAdmin() {
+  const box = $("adminList"); box.textContent = "Loading…";
+  try {
+    const snap = await getDocs(query(collection(db, "payments"), where("status", "==", "pending")));
+    const rows = snap.docs.map((d) => d.data()).sort((a, b) => (a.createdAt?.seconds || 0) - (b.createdAt?.seconds || 0));
+    box.textContent = "";
+    if (!rows.length) { box.append(el("p", "hint", "No pending payments.")); return; }
+    for (const r of rows) {
+      const card = el("div", "box"); card.style.padding = "14px 16px";
+      const lines = [["Name", r.name], ["Gmail", r.email], ["Plan", r.gb + " GB · " + r.days + " days"], ["Amount", rupee(r.amount)],
+        ["UTR", r.utr], ["Submitted", r.createdAt ? r.createdAt.toDate().toLocaleString("en-IN") : "-"]];
+      for (const [k, v] of lines) {
+        const d = el("div"); d.style.cssText = "display:flex;justify-content:space-between;gap:10px;padding:3px 0";
+        const b = el("b", "", String(v)); b.style.overflowWrap = "anywhere";
+        d.append(el("span", "hint", k), b); card.append(d);
+      }
+      const btns = el("div"); btns.style.cssText = "display:flex;gap:8px;margin-top:10px";
+      const ok = el("button", "btn", "Approve"); ok.type = "button"; ok.style.flex = "1";
+      const no = el("button", "btn danger", "Reject"); no.type = "button";
+      ok.addEventListener("click", () => decide(r, true, ok));
+      no.addEventListener("click", () => decide(r, false, no));
+      btns.append(ok, no); card.append(btns); box.append(card);
+    }
+  } catch (e) { box.textContent = niceError(e); }
+}
+async function decide(r, approve, btn) {
+  const msg = approve ? "Approve " + rupee(r.amount) + " (UTR " + r.utr + ") and start the " + r.gb + " GB plan?" : "Reject UTR " + r.utr + "?";
+  if (!window.confirm(msg)) return;
+  btn.disabled = true;
+  try {
+    const batch = writeBatch(db);
+    batch.update(doc(db, "payments", r.utr), { status: approve ? "approved" : "rejected", decidedAt: serverTimestamp() });
+    if (approve) {
+      const us = await getDoc(doc(db, "users", r.uid));
+      const u = us.exists() ? us.data() : {};
+      const now = Date.now();
+      const curEnd = u.expiry && u.expiry.toDate ? u.expiry.toDate().getTime() : 0;
+      const base = u.plan === r.planId ? Math.max(now, curEnd) : now;
+      batch.update(doc(db, "users", r.uid), { plan: r.planId, quotaGB: r.gb, expiry: Timestamp.fromMillis(base + r.days * 86400000) });
+    }
+    await batch.commit();
+    toast(approve ? "Approved. Plan started." : "Rejected");
+    loadAdmin();
+  } catch (e) { toast(niceError(e)); btn.disabled = false; }
+}
+</script>
+</body>
+</html>
