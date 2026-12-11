@@ -1,466 +1,73 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Q Cloud</title>
-<meta name="theme-color" content="#1f5eff">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Free browser-based video editing tools: video trimmer, thumbnail maker and image compressor.">
+<title>ClipCraft Studio — Free Video Tools</title>
 <style>
-:root{--blue:#1f5eff;--blue2:#4d80ff;--sun:#ffd24a;--ink:#0b1020;--mute:#46506b;--line:#dfe5f5;--soft:#f2f5ff;--bg:#f7f9ff;--red:#c62828}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%}
-body{font:16px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:#fff}
-h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif;margin:0}
-button,input,select{font:inherit}
-button{cursor:pointer}
-input:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.screen{display:none;min-height:100vh;min-height:100dvh}
-.screen.on{display:flex}
-.center{flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;background:var(--blue);color:#fff;text-align:center}
-.card{width:100%;max-width:440px;background:#fff;color:var(--ink);border-radius:28px;padding:28px 24px;display:flex;flex-direction:column;gap:14px;text-align:left}
-.btn{height:52px;border-radius:14px;border:0;background:var(--blue);color:#fff;font-weight:600;padding:0 18px}
-.btn.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}
-.btn.soft{background:#e6ecff;color:var(--blue)}
-.btn.danger{background:#fde8e8;color:#b3261e}
-.btn.google{background:#fff;color:var(--ink);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;gap:10px}
-.btn:disabled{opacity:.6;cursor:wait}
-label{font-weight:600;font-size:14px}
-.field{height:52px;border-radius:14px;border:2px solid var(--line);padding:0 16px;font-size:16px;width:100%;background:#fff}
-.pin{text-align:center;letter-spacing:16px;font:700 24px 'Space Grotesk',sans-serif}
-.hint{font-size:13px;color:#6a7390}
-.err{color:var(--red);font-size:14px;min-height:0}
-.err:empty{display:none}
-.logo{width:120px;height:120px;border-radius:34px;background:#fff;display:flex;align-items:center;justify-content:center}
-@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
-@keyframes load{from{width:0}to{width:100%}}
-.pop{animation:pop .7s ease-out both}
-.bar{width:160px;height:6px;border-radius:99px;background:var(--blue2);overflow:hidden}
-.bar i{display:block;height:100%;background:var(--sun);animation:load 2s linear both}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-/* app shell */
-#app{flex-direction:column;background:var(--bg)}
-header{background:var(--blue);color:#fff;padding:10px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px}
-.brand{display:flex;align-items:center;gap:8px;font:700 22px 'Space Grotesk',sans-serif;color:#fff;text-decoration:none;min-height:44px}
-nav{display:flex;flex-wrap:wrap;gap:4px}
-nav button{border:0;background:transparent;color:#fff;height:44px;padding:0 14px;border-radius:12px;font-weight:600}
-nav button[aria-current=page]{background:var(--sun);color:var(--ink)}
-main{width:100%;max-width:760px;margin:0 auto;padding:20px}
-.hero{background:var(--blue);color:#fff;border-radius:24px;padding:22px}
-.avatar{width:70px;height:70px;border-radius:50%;border:3px solid #fff;background:#fff;color:var(--blue);display:flex;align-items:center;justify-content:center;font:700 28px 'Space Grotesk',sans-serif;overflow:hidden;flex:none}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.meter{height:12px;border-radius:99px;background:var(--blue2);overflow:hidden;margin-top:8px}
-.meter i{display:block;height:100%;background:var(--sun);border-radius:99px}
-.box{background:#fff;border-radius:18px;padding:4px 16px;margin-top:14px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #eef1fa}
-.row:last-child{border-bottom:0}
-.row .k{font-size:13px;color:#6a7390}
-.row .v{font-weight:500;overflow-wrap:anywhere}
-.chip{height:40px;padding:0 16px;border-radius:99px;border:2px solid var(--line);background:#fff;font-weight:600;font-size:14px}
-.chip[aria-checked=true]{background:var(--blue);border-color:var(--blue);color:#fff}
-h3.sec{margin:22px 0 0;font-size:20px}
-.notice{background:#fff7d6;border-radius:14px;padding:12px 14px;font-size:14px;color:#3a3210;margin-top:14px}
-dialog{border:0;border-radius:22px;padding:20px;width:min(440px,calc(100% - 32px))}
-dialog::backdrop{background:rgba(11,16,32,.55)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;max-width:calc(100% - 40px);text-align:center;z-index:9;display:none}
-.toast.on{display:block}
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#18233b;--line:#293650;--txt:#f4f7ff;--muted:#a9b5ca;--a:#7786ff;--b:#28d6b1;--danger:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.55 Inter,system-ui,Arial,sans-serif}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.wrap{width:min(1160px,92%);margin:auto}
+header{position:sticky;top:0;z-index:5;background:#0b1020ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{font-size:1.3rem;font-weight:900;letter-spacing:-.6px}.logo span{color:var(--b)}nav{display:flex;gap:22px;color:var(--muted)}nav a:hover{color:white}.menu{display:none;background:transparent;border:1px solid var(--line);color:white;border-radius:9px;padding:8px 11px}
+.hero{padding:64px 0 48px;background:radial-gradient(ellipse at 80% 10%,#6574ff2c,transparent 40%),radial-gradient(ellipse at 5% 80%,#28d6b11c,transparent 35%)}.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:35px;align-items:center}.pill{display:inline-block;padding:6px 12px;border:1px solid #7786ff66;background:#7786ff1c;color:#c8ceff;border-radius:99px;font-size:.82rem;font-weight:750}h1{font-size:clamp(2.4rem,6vw,4.3rem);line-height:1.05;letter-spacing:-2px;margin:18px 0}h1 span{color:var(--b)}.lead{color:var(--muted);font-size:1.08rem;max-width:610px}.btn{border:0;border-radius:11px;padding:12px 17px;background:linear-gradient(110deg,var(--a),#9367e9);color:white;font-weight:800;cursor:pointer;display:inline-flex;justify-content:center;align-items:center;gap:8px}.btn.alt{background:#ffffff0b;border:1px solid var(--line)}.btn:disabled{opacity:.45;cursor:not-allowed}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.hero-art{background:linear-gradient(145deg,#1d2b4a,#111a2d);border:1px solid #34425f;border-radius:22px;padding:24px;box-shadow:0 25px 70px #0005}.mock{aspect-ratio:16/10;border-radius:14px;background:linear-gradient(135deg,#263c70,#17223a);display:grid;place-items:center;font-size:3.5rem;position:relative;overflow:hidden}.mock:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff22;border-radius:50%;right:-60px;bottom:-120px}.mini{display:flex;justify-content:space-between;color:var(--muted);gap:10px;margin-top:16px;font-size:.88rem}.mini b{display:block;color:white;font-size:1.1rem}
+section{padding:54px 0}.head{margin-bottom:24px}.eyebrow{color:var(--b);font-size:.77rem;font-weight:850;letter-spacing:1.5px;text-transform:uppercase}h2{font-size:clamp(1.7rem,4vw,2.4rem);letter-spacing:-1px;margin:4px 0}.muted{color:var(--muted)}.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.tool-card,.panel,.adbox,.price{background:var(--panel);border:1px solid var(--line);border-radius:17px}.tool-card{padding:20px;cursor:pointer;transition:.2s}.tool-card:hover,.tool-card.selected{border-color:var(--a);transform:translateY(-3px);background:var(--panel2)}.tool-icon{font-size:1.9rem}.tool-card h3{margin:10px 0 4px}.tool-card p{margin:0;color:var(--muted);font-size:.92rem}.workspace{margin-top:24px;padding:22px}.workspace h3{margin:0 0 5px}.workspace-top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.badge{color:#9ef2dd;background:#28d6b11a;border:1px solid #28d6b144;padding:5px 9px;border-radius:99px;font-size:.76rem}.drop{border:1.5px dashed #536487;border-radius:14px;padding:25px;text-align:center;background:#ffffff05;margin:18px 0}.drop input{max-width:100%;margin-top:12px;color:var(--muted)}video{display:block;width:100%;max-height:420px;background:#05070d;border-radius:12px;margin-top:14px}.controls{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:15px}.field{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:.9rem}.field input,.field select{width:100%;background:#0c1425;border:1px solid var(--line);border-radius:9px;padding:10px;color:white}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.status{margin-top:12px;color:var(--muted);font-size:.9rem;min-height:24px}.canvas-wrap{background:#090e19;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:14px}canvas{max-width:100%;height:auto;display:block;margin:auto;border-radius:7px}.adbox{padding:19px;text-align:center;color:var(--muted);border-style:dashed;margin:24px 0}.adbox strong{display:block;color:#d4dbed}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.step{padding:18px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}.step b{color:var(--b);font-size:1.3rem}.step p{color:var(--muted);margin-bottom:0}.faq{padding:16px 0;border-bottom:1px solid var(--line)}.faq summary{cursor:pointer;font-weight:750}.faq p{color:var(--muted)}footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted)}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:800px){.hero-grid{grid-template-columns:1fr}.tools{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}}@media(max-width:560px){.nav{height:62px}nav{display:none;position:absolute;top:62px;left:0;right:0;padding:17px 4%;background:#10182a;flex-direction:column;border-bottom:1px solid var(--line)}nav.open{display:flex}.menu{display:block}.hero{padding:48px 0 35px}.tools,.controls{grid-template-columns:1fr}.workspace{padding:15px}.mini{font-size:.78rem}}
 </style>
 </head>
 <body>
+<header><div class="wrap nav"><a class="logo" href="#home">Clip<span>Craft</span> Studio</a><button class="menu" id="menu">☰</button><nav id="nav"><a href="#home">Home</a><a href="#tools">Tools</a><a href="#how">How it works</a><a href="#faq">FAQ</a></nav></div></header>
+<main>
+<section class="hero" id="home"><div class="wrap hero-grid"><div><span class="pill">✦ FREE ONLINE VIDEO TOOLS</span><h1>Edit videos.<br><span>Create more.</span></h1><p class="lead">Video trim karo, YouTube thumbnail banao aur images compress karo — seedhe apne browser mein. Files server par upload nahi hoti.</p><div class="hero-actions"><a class="btn" href="#tools">Tools use karein →</a><a class="btn alt" href="#how">Kaise kaam karta hai?</a></div></div><div class="hero-art"><div class="mock">🎬</div><div class="mini"><div><b>3</b>Useful tools</div><div><b>Free</b>To use</div><div><b>Local</b>Browser processing</div></div></div></div></section>
 
-<!-- 1. Splash -->
-<section id="splash" class="screen center on" aria-label="Opening Q Cloud">
-  <div class="pop" style="display:flex;flex-direction:column;align-items:center;gap:14px">
-    <div class="logo"><svg width="80" height="80" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="13" fill="none" stroke="#1f5eff" stroke-width="4"/><path d="M24 24l7 7" stroke="#ffb800" stroke-width="4" stroke-linecap="round"/></svg></div>
-    <h1 style="font-size:44px">Q Cloud</h1>
-  </div>
-  <div class="bar" role="progressbar" aria-label="Loading"><i></i></div>
-</section>
+<section id="tools"><div class="wrap"><div class="head"><div class="eyebrow">Creator toolkit</div><h2>Choose your tool</h2><p class="muted">Ek tool select karein aur apni file choose karein.</p></div>
+<div class="tools">
+<div class="tool-card selected" data-tool="trim"><div class="tool-icon">✂️</div><h3>Video Trimmer</h3><p>Video ka start aur end select karke WebM clip export karein.</p></div>
+<div class="tool-card" data-tool="thumb"><div class="tool-icon">🖼️</div><h3>Thumbnail Maker</h3><p>Video frame se 16:9 thumbnail banayein aur PNG download karein.</p></div>
+<div class="tool-card" data-tool="compress"><div class="tool-icon">📦</div><h3>Image Compressor</h3><p>JPG, PNG ya WebP image ko chhote size mein download karein.</p></div>
+</div>
+<div class="panel workspace">
+<div class="workspace-top"><div><h3 id="toolTitle">✂️ Video Trimmer</h3><div class="muted" id="toolDesc">Start aur end time set karke clip export karein.</div></div><span class="badge">Browser mein process hota hai</span></div>
+<div class="drop"><strong id="uploadTitle">Video file select karein</strong><br><span class="muted" id="uploadHint">MP4, WebM ya browser-supported video</span><br><input id="file" type="file" accept="video/*"></div>
+<video id="video" controls playsinline hidden></video>
+<div id="trimControls">
+<div class="controls"><label class="field">Start time (seconds)<input type="number" id="start" min="0" step=".1" value="0"></label><label class="field">End time (seconds)<input type="number" id="end" min="0" step=".1" value="0"></label></div>
+<div class="actions"><button class="btn" id="export" disabled>Trim & export WebM</button><button class="btn alt" id="reset">Reset</button></div>
+</div>
+<div id="thumbControls" hidden><div class="controls"><label class="field">Frame time (seconds)<input type="number" id="frameTime" min="0" step=".1" value="0"></label><label class="field">Thumbnail size<select id="thumbSize"><option value="1280x720">1280 × 720 (YouTube)</option><option value="1920x1080">1920 × 1080</option><option value="640x360">640 × 360</option></select></label></div><div class="actions"><button class="btn" id="capture" disabled>Make thumbnail</button><button class="btn alt" id="downloadThumb" disabled>Download PNG</button></div><div class="canvas-wrap"><canvas id="thumbCanvas" width="1280" height="720"></canvas></div></div>
+<div id="compressControls" hidden><div class="drop"><strong>Image file select karein</strong><br><input type="file" id="imageFile" accept="image/*"></div><div class="controls"><label class="field">Output format<select id="format"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option></select></label><label class="field">Quality: <span id="qualityText">80%</span><input type="range" id="quality" min="20" max="100" value="80"></label></div><div class="actions"><button class="btn" id="compressBtn" disabled>Compress & download</button></div></div>
+<div class="status" id="status" role="status" aria-live="polite">Video Trimmer ready hai. Video file select karein.</div>
+</div>
+<div class="adbox"><strong>Advertisement space</strong>Yahan future mein approved ad network ka ad code add kar sakte hain.</div>
+</div></section>
 
-<!-- 2. Login -->
-<section id="login" class="screen center" aria-label="Login">
-  <svg width="72" height="72" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="13" fill="none" stroke="#fff" stroke-width="4"/><path d="M24 24l7 7" stroke="#ffd24a" stroke-width="4" stroke-linecap="round"/></svg>
-  <h1 style="font-size:40px">Q Cloud</h1>
-  <p style="margin:0;color:#dfe7ff">Your files, safe in the cloud. 2 GB free for everyone.</p>
-  <div class="card">
-    <h2 style="font-size:24px">Login or sign up</h2>
-    <p class="hint" style="margin:0">Use your Gmail. Google checks it is really yours, so you don't need a separate password.</p>
-    <button id="googleBtn" class="btn google" type="button">
-      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z" fill="#4285F4"/><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z" fill="#34A853"/><path d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2z" fill="#FBBC05"/><path d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.7 9.4 6 12 6z" fill="#EA4335"/></svg>
-      Continue with Gmail
-    </button>
-    <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--mute)"><input id="agree" type="checkbox" checked style="width:20px;height:20px;margin:1px 0 0;accent-color:#1f5eff;flex:none">I agree to the Terms of Service and Privacy Policy</label>
-    <div id="loginErr" class="err" role="alert"></div>
-  </div>
-</section>
-
-<!-- 3. First-time setup -->
-<section id="setup" class="screen" style="flex-direction:column;align-items:center;padding:24px;background:var(--bg)" aria-label="Set up account">
-  <div class="card" style="margin-top:4vh">
-    <h2 style="font-size:28px">Set up your account</h2>
-    <p class="hint" style="margin:0" id="setupFor"></p>
-    <label for="sName">Your name</label>
-    <input id="sName" class="field" autocomplete="name" placeholder="e.g. Rahul Sharma" style="margin-top:-8px">
-    <label for="sUser">Username</label>
-    <input id="sUser" class="field" autocomplete="username" placeholder="rahul_07" style="margin-top:-8px">
-    <div class="hint" style="margin-top:-8px">3 to 20 small letters, numbers or _</div>
-    <label for="sPin">Create a 4-digit PIN</label>
-    <input id="sPin" class="field pin" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="••••" style="margin-top:-8px">
-    <label for="sPin2">Type the PIN again</label>
-    <input id="sPin2" class="field pin" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="••••" style="margin-top:-8px">
-    <div id="setupErr" class="err" role="alert"></div>
-    <button id="setupBtn" class="btn" type="button">Create my account</button>
-    <button class="btn soft logoutBtn" type="button">Use a different Gmail</button>
-  </div>
-</section>
-
-<!-- 4. PIN lock -->
-<section id="lock" class="screen center" aria-label="Enter PIN">
-  <div class="card" style="align-items:center;text-align:center">
-    <div id="lockAvatar" class="avatar" style="border-color:#1f5eff;background:#1f5eff;color:#fff"></div>
-    <h2 id="lockHi" style="font-size:26px">Hi</h2>
-    <p style="margin:0;color:var(--mute)">Enter your 4-digit PIN to open Q Cloud</p>
-    <label for="lockPin" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">4-digit PIN</label>
-    <input id="lockPin" class="field pin" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password" placeholder="••••" style="width:200px;height:60px;border-color:#1f5eff">
-    <div id="lockErr" class="err" role="alert"></div>
-    <button id="unlockBtn" class="btn" type="button" style="width:100%">Unlock</button>
-    <button id="forgotBtn" class="btn soft" type="button" style="width:100%">Forgot PIN? Verify with Gmail</button>
-    <button class="btn logoutBtn" type="button" style="background:none;color:#6a7390;height:40px">Not you? Log out</button>
-  </div>
-</section>
-
-<!-- 5. App -->
-<section id="app" class="screen" aria-label="Q Cloud">
-  <header>
-    <span class="brand"><svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="13" fill="none" stroke="#fff" stroke-width="4"/><path d="M24 24l7 7" stroke="#ffd24a" stroke-width="4" stroke-linecap="round"/></svg>Q Cloud</span>
-    <nav aria-label="Main">
-      <button type="button" data-tab="home" aria-current="page">Home</button>
-      <button type="button" data-tab="account">Account</button>
-    </nav>
-  </header>
-  <main>
-    <!-- Home -->
-    <div id="tab-home">
-      <div class="hero">
-        <div style="font-size:15px;color:#dfe7ff">Welcome back</div>
-        <button id="homeAvatar" class="avatar" type="button" aria-label="Open account" style="margin:8px 0"></button>
-        <div id="homeName" style="font:700 22px 'Space Grotesk',sans-serif;overflow-wrap:anywhere"></div>
-        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:18px">
-          <div id="usedLabel" style="font:700 34px 'Space Grotesk',sans-serif">0 GB</div>
-          <div id="quotaLabel" style="color:#dfe7ff;white-space:nowrap">of 2 GB used</div>
-        </div>
-        <div class="meter"><i id="meterFill" style="width:1%"></i></div>
-        <div id="planLine" style="margin-top:8px;font-size:14px;color:#dfe7ff"></div>
-      </div>
-      <div class="notice">File upload, plans and payment are coming in the next update. Your account and PIN are saved and work on every device.</div>
-    </div>
-
-    <!-- Account -->
-    <div id="tab-account" hidden>
-      <h2 style="font-size:28px">Account</h2>
-      <div class="box" style="padding:20px 16px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center">
-        <div id="accAvatar" class="avatar" style="width:100px;height:100px;border-color:#1f5eff;background:#1f5eff;color:#fff;font-size:40px"></div>
-        <div id="accName" style="font:700 22px 'Space Grotesk',sans-serif"></div>
-        <div id="accEmail" style="color:var(--mute);font-size:14px;overflow-wrap:anywhere"></div>
-      </div>
-
-      <h3 class="sec">Profile</h3>
-      <div class="box">
-        <div class="row"><div><div class="k">Name</div><div class="v" id="rowName"></div></div><button class="btn soft" style="height:40px" type="button" data-edit="name">Change</button></div>
-        <div class="row"><div><div class="k">Username</div><div class="v" id="rowUser"></div></div><button class="btn soft" style="height:40px" type="button" data-edit="username">Change</button></div>
-        <div class="row"><div><div class="k">Gmail</div><div class="v" id="rowMail"></div></div><span class="hint">Log out and use another Gmail to switch</span></div>
-      </div>
-
-      <h3 class="sec">Security</h3>
-      <div class="box">
-        <div class="row"><div><div class="v">4-digit PIN</div><div class="k">Used to unlock Q Cloud</div></div><button class="btn soft" style="height:40px" type="button" data-edit="pin">Change PIN</button></div>
-        <div class="row" style="flex-direction:column;align-items:flex-start">
-          <div><div class="v">Auto-lock</div><div class="k">Ask for your PIN when Q Cloud is not used for</div></div>
-          <div id="lockOpts" role="radiogroup" aria-label="Auto-lock time" style="display:flex;flex-wrap:wrap;gap:8px"></div>
-        </div>
-      </div>
-
-      <h3 class="sec">Help and support</h3>
-      <div class="box" style="padding:16px">
-        <div class="k">Support Gmail</div>
-        <div class="v">pratyushkumar76314@gmail.com</div>
-        <button id="copySupport" class="btn soft" type="button" style="height:40px;margin-top:10px">Copy email</button>
-      </div>
-
-      <button id="lockNow" class="btn ghost" type="button" style="width:100%;margin-top:22px">Lock now</button>
-      <button class="btn danger logoutBtn" type="button" style="width:100%;margin-top:10px">Log out</button>
-      <p class="hint" style="text-align:center">Q Cloud · version 1.0</p>
-    </div>
-  </main>
-</section>
-
-<dialog id="editDlg" aria-labelledby="editTitle">
-  <form id="editForm" method="dialog" style="display:flex;flex-direction:column;gap:12px">
-    <h3 id="editTitle" style="font-size:20px"></h3>
-    <div id="editFields" style="display:flex;flex-direction:column;gap:10px"></div>
-    <div id="editErr" class="err" role="alert"></div>
-    <div style="display:flex;gap:8px">
-      <button id="editSave" class="btn" type="submit" value="save">Save</button>
-      <button class="btn soft" type="button" id="editCancel">Cancel</button>
-    </div>
-  </form>
-</dialog>
-
-<div id="toast" class="toast" role="status"></div>
-
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, reauthenticateWithPopup } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, updateDoc, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyBJdHR8qkk19Lsurg_tDauD_Zfv8p-yPaU",
-  authDomain: "q-claud.firebaseapp.com",
-  projectId: "q-claud",
-  storageBucket: "q-claud.firebasestorage.app",
-  messagingSenderId: "527987794903",
-  appId: "1:527987794903:web:dda3d461e3724d71b52192",
-  measurementId: "G-1FPXEFKBQQ"
+<section id="how"><div class="wrap"><div class="head"><div class="eyebrow">Simple workflow</div><h2>Kaise use karein?</h2></div><div class="steps"><div class="step"><b>01</b><h3>Tool choose karein</h3><p>Video Trimmer, Thumbnail Maker ya Image Compressor select karein.</p></div><div class="step"><b>02</b><h3>File select karein</h3><p>Apne device se video ya image choose karein.</p></div><div class="step"><b>03</b><h3>Export karein</h3><p>Settings adjust karke output apne device mein save karein.</p></div></div></div></section>
+<section id="faq"><div class="wrap"><div class="head"><div class="eyebrow">Help center</div><h2>Frequently asked questions</h2></div>
+<details class="faq"><summary>Kya meri files upload hoti hain?</summary><p>Nahi. Is demo ke tools browser mein locally process karte hain. Video trimming browser ke MediaRecorder support par depend karti hai.</p></details>
+<details class="faq"><summary>Trimmed video ka format kya hoga?</summary><p>Video Trimmer WebM output banata hai. Ye original MP4 ko losslessly cut nahi karta; browser video ko real-time record karke WebM banata hai.</p></details>
+<details class="faq"><summary>Kya website se earning ho sakti hai?</summary><p>Ads ya affiliate links se earning ki possibility hai, lekin traffic, eligibility, approval aur applicable policies par depend karti hai. Earning guaranteed nahi hai.</p></details>
+<details class="faq"><summary>Kya ye mobile par chalegi?</summary><p>Responsive design hai. Kuch bade videos ko process karne ke liye phone mein kaafi free memory aur updated browser chahiye.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap foot"><div>© <span id="year"></span> ClipCraft Studio. Made for creators.</div><div><a href="#faq">Privacy & FAQ</a> · <a href="#home">Back to top ↑</a></div></div></footer>
+<script>
+const $=id=>document.getElementById(id),video=$('video'),file=$('file'),status=$('status');let current='trim',thumbReady=false,imageObject=null;
+$('year').textContent=new Date().getFullYear();
+$('menu').onclick=()=>$('nav').classList.toggle('open');
+document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>$('nav').classList.remove('open'));
+const configs={
+trim:['✂️ Video Trimmer','Start aur end time set karke clip export karein.','Video file select karein','MP4, WebM ya browser-supported video'],
+thumb:['🖼️ Thumbnail Maker','Video se frame capture karke 16:9 PNG banayein.','Video file select karein','Video frame se YouTube thumbnail banayein'],
+compress:['📦 Image Compressor','Image ka format aur quality choose karein.','Image file select karein','JPG, PNG ya WebP']
 };
-const SUPPORT = "pratyushkumar76314@gmail.com";
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-const provider = new GoogleAuthProvider();
-provider.setCustomParameters({ prompt: "select_account" });
-
-const $ = (id) => document.getElementById(id);
-let user = null, profile = null, unlocked = false, splashDone = false, authReady = false;
-let lastActive = Date.now();
-
-/* ---------- helpers ---------- */
-function show(id) {
-  for (const s of document.querySelectorAll(".screen")) s.classList.toggle("on", s.id === id);
-}
-let toastT;
-function toast(msg) {
-  const t = $("toast"); t.textContent = msg; t.classList.add("on");
-  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2800);
-}
-const digitsOnly = (el, n) => el.addEventListener("input", () => { el.value = el.value.replace(/\D/g, "").slice(0, n); });
-const userOk = (u) => /^[a-z0-9_]{3,20}$/.test(u);
-const weakPin = (p) => /^(\d)\1{3}$/.test(p) || p === "1234" || p === "4321";
-async function hashPin(pin, salt) {
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(salt + ":" + pin));
-  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
-}
-const newSalt = () => Array.from(crypto.getRandomValues(new Uint8Array(16))).map((b) => b.toString(16).padStart(2, "0")).join("");
-function fmtGB(bytes) { const gb = bytes / 1073741824; return gb >= 10 ? Math.round(gb) + " GB" : gb >= 0.1 ? gb.toFixed(1) + " GB" : Math.round(bytes / 1048576) + " MB"; }
-function setAvatar(el) {
-  el.textContent = "";
-  const photo = user && user.photoURL;
-  if (photo) { const img = document.createElement("img"); img.src = photo; img.alt = ""; img.referrerPolicy = "no-referrer"; el.appendChild(img); }
-  else el.textContent = ((profile && profile.name) || (user && user.email) || "Q").charAt(0).toUpperCase();
-}
-function niceError(e) {
-  const c = (e && e.code) || "";
-  if (c.includes("popup-closed")) return "Login window was closed. Please try again.";
-  if (c.includes("network")) return "No internet. Check your connection and try again.";
-  if (c.includes("permission-denied")) return "Not allowed. Please log out and log in again.";
-  if (c.includes("unauthorized-domain")) return "This website address is not allowed in Firebase yet (Authorized domains).";
-  return "Something went wrong. Please try again.";
-}
-
-/* ---------- routing ---------- */
-function route() {
-  if (!splashDone || !authReady) return;
-  if (!user) { show("login"); return; }
-  if (!profile) { $("setupFor").textContent = "Signed in as " + user.email; show("setup"); return; }
-  if (!unlocked) { openLock(); return; }
-  renderApp(); show("app");
-}
-setTimeout(() => { splashDone = true; route(); }, 2000);
-
-/* ---------- login ---------- */
-$("googleBtn").addEventListener("click", async () => {
-  $("loginErr").textContent = "";
-  if (!$("agree").checked) { $("loginErr").textContent = "Please accept the Terms to continue."; return; }
-  $("googleBtn").disabled = true;
-  try { await signInWithPopup(auth, provider); }
-  catch (e) {
-    if ((e.code || "").includes("popup-blocked") || (e.code || "").includes("operation-not-supported")) { await signInWithRedirect(auth, provider); return; }
-    $("loginErr").textContent = niceError(e);
-  } finally { $("googleBtn").disabled = false; }
-});
-getRedirectResult(auth).catch((e) => { $("loginErr").textContent = niceError(e); });
-
-onAuthStateChanged(auth, async (u) => {
-  user = u; profile = null; unlocked = false;
-  if (u) {
-    try { const snap = await getDoc(doc(db, "users", u.uid)); profile = snap.exists() ? snap.data() : null; }
-    catch (e) { toast(niceError(e)); }
-  }
-  authReady = true; route();
-});
-
-for (const b of document.querySelectorAll(".logoutBtn")) b.addEventListener("click", async () => { await signOut(auth); toast("Logged out"); });
-
-/* ---------- setup ---------- */
-["sPin", "sPin2"].forEach((id) => digitsOnly($(id), 4));
-$("sUser").addEventListener("input", () => { $("sUser").value = $("sUser").value.toLowerCase().replace(/\s/g, ""); });
-$("setupBtn").addEventListener("click", async () => {
-  const err = (m) => { $("setupErr").textContent = m; };
-  err("");
-  const name = $("sName").value.trim(), uname = $("sUser").value.trim(), p1 = $("sPin").value, p2 = $("sPin2").value;
-  if (name.length < 2) return err("Please enter your name.");
-  if (!userOk(uname)) return err("Username must be 3 to 20 small letters, numbers or _ (no spaces).");
-  if (p1.length !== 4) return err("PIN must be 4 digits.");
-  if (weakPin(p1)) return err("Choose a harder PIN (not 1111 or 1234).");
-  if (p1 !== p2) return err("The two PINs do not match.");
-  $("setupBtn").disabled = true;
-  try {
-    const taken = await getDoc(doc(db, "usernames", uname));
-    if (taken.exists()) return err("This username is taken. Try another one.");
-    const salt = newSalt();
-    const data = {
-      name, username: uname, email: user.email,
-      pinSalt: salt, pinHash: await hashPin(p1, salt),
-      plan: "free", quotaGB: 2, usedBytes: 0, expiry: null,
-      lockAfter: 600, createdAt: serverTimestamp()
-    };
-    const batch = writeBatch(db);
-    batch.set(doc(db, "usernames", uname), { uid: user.uid });
-    batch.set(doc(db, "users", user.uid), data);
-    await batch.commit();
-    profile = data; unlocked = true; lastActive = Date.now();
-    toast("Welcome to Q Cloud, " + name.split(" ")[0]);
-    route();
-  } catch (e) { err(niceError(e)); }
-  finally { $("setupBtn").disabled = false; }
-});
-
-/* ---------- lock ---------- */
-digitsOnly($("lockPin"), 4);
-function openLock() {
-  setAvatar($("lockAvatar"));
-  $("lockHi").textContent = "Hi, " + ((profile && profile.name) || "there").split(" ")[0];
-  $("lockPin").value = ""; $("lockErr").textContent = "";
-  show("lock"); setTimeout(() => $("lockPin").focus(), 50);
-}
-async function tryUnlock() {
-  const pin = $("lockPin").value;
-  if (pin.length !== 4) { $("lockErr").textContent = "Enter all 4 digits."; return; }
-  if ((await hashPin(pin, profile.pinSalt)) !== profile.pinHash) { $("lockErr").textContent = "Wrong PIN. Try again."; $("lockPin").value = ""; return; }
-  unlocked = true; lastActive = Date.now(); route();
-}
-$("unlockBtn").addEventListener("click", tryUnlock);
-$("lockPin").addEventListener("keydown", (e) => { if (e.key === "Enter") tryUnlock(); });
-$("forgotBtn").addEventListener("click", async () => {
-  try {
-    await reauthenticateWithPopup(user, provider);
-    openEdit("newpin");
-  } catch (e) { $("lockErr").textContent = niceError(e); }
-});
-
-/* auto-lock */
-["pointerdown", "keydown", "scroll", "touchstart"].forEach((ev) => window.addEventListener(ev, () => { lastActive = Date.now(); }, { passive: true }));
-setInterval(() => {
-  if (unlocked && profile && profile.lockAfter > 0 && Date.now() - lastActive > profile.lockAfter * 1000) { unlocked = false; route(); }
-}, 1000);
-document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible" && unlocked && profile && profile.lockAfter > 0 && Date.now() - lastActive > profile.lockAfter * 1000) { unlocked = false; route(); }
-});
-
-/* ---------- app ---------- */
-function renderApp() {
-  setAvatar($("homeAvatar")); setAvatar($("accAvatar"));
-  $("homeName").textContent = profile.name;
-  const quota = (profile.quotaGB || 2) * 1073741824, used = profile.usedBytes || 0;
-  $("usedLabel").textContent = fmtGB(used);
-  $("quotaLabel").textContent = "of " + (profile.quotaGB || 2) + " GB used";
-  $("meterFill").style.width = Math.max(1, Math.min(100, used / quota * 100)).toFixed(1) + "%";
-  const exp = profile.expiry && profile.expiry.toDate ? profile.expiry.toDate() : null;
-  $("planLine").textContent = profile.plan === "free" ? "Free plan · 2 GB" : profile.quotaGB + " GB plan" + (exp ? " · valid till " + exp.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "");
-  $("accName").textContent = profile.name; $("accEmail").textContent = user.email;
-  $("rowName").textContent = profile.name; $("rowUser").textContent = "@" + profile.username; $("rowMail").textContent = user.email;
-  const opts = [[10, "10 sec"], [600, "10 min"], [1800, "30 min"], [0, "Never"]];
-  const box = $("lockOpts"); box.textContent = "";
-  for (const [v, label] of opts) {
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "chip"; b.setAttribute("role", "radio");
-    b.setAttribute("aria-checked", String(profile.lockAfter === v)); b.textContent = label;
-    b.addEventListener("click", async () => {
-      try { await updateDoc(doc(db, "users", user.uid), { lockAfter: v }); profile.lockAfter = v; renderApp(); toast(v ? "Auto-lock after " + label : "Auto-lock turned off"); }
-      catch (e) { toast(niceError(e)); }
-    });
-    box.appendChild(b);
-  }
-}
-for (const b of document.querySelectorAll("nav button")) b.addEventListener("click", () => setTab(b.dataset.tab));
-function setTab(t) {
-  for (const b of document.querySelectorAll("nav button")) b.setAttribute("aria-current", b.dataset.tab === t ? "page" : "false");
-  $("tab-home").hidden = t !== "home"; $("tab-account").hidden = t !== "account";
-  window.scrollTo(0, 0);
-}
-$("homeAvatar").addEventListener("click", () => setTab("account"));
-$("lockNow").addEventListener("click", () => { unlocked = false; route(); });
-$("copySupport").addEventListener("click", async () => { try { await navigator.clipboard.writeText(SUPPORT); toast("Support email copied"); } catch (e) { toast(SUPPORT); } });
-
-/* ---------- edit dialog ---------- */
-const dlg = $("editDlg");
-let editKind = null;
-function field(id, label, opts = {}) {
-  const wrap = document.createElement("div"); wrap.style.cssText = "display:flex;flex-direction:column;gap:6px";
-  const l = document.createElement("label"); l.htmlFor = id; l.textContent = label;
-  const i = document.createElement("input"); i.id = id; i.className = "field" + (opts.pin ? " pin" : "");
-  if (opts.pin) { i.type = "password"; i.inputMode = "numeric"; i.maxLength = 4; digitsOnly(i, 4); }
-  if (opts.value) i.value = opts.value;
-  wrap.append(l, i); return wrap;
-}
-function openEdit(kind) {
-  editKind = kind; $("editErr").textContent = "";
-  const f = $("editFields"); f.textContent = "";
-  if (kind === "name") { $("editTitle").textContent = "Change name"; f.append(field("eName", "New name", { value: profile.name })); }
-  if (kind === "username") { $("editTitle").textContent = "Change username"; f.append(field("eUser", "New username", { value: profile.username })); }
-  if (kind === "pin") { $("editTitle").textContent = "Change PIN"; f.append(field("p0", "Current PIN", { pin: true }), field("p1", "New PIN", { pin: true }), field("p2", "New PIN again", { pin: true })); }
-  if (kind === "newpin") { $("editTitle").textContent = "Create a new PIN"; f.append(field("p1", "New PIN", { pin: true }), field("p2", "New PIN again", { pin: true })); }
-  dlg.showModal();
-}
-for (const b of document.querySelectorAll("[data-edit]")) b.addEventListener("click", () => openEdit(b.dataset.edit));
-$("editCancel").addEventListener("click", () => dlg.close());
-$("editForm").addEventListener("submit", async (ev) => {
-  ev.preventDefault();
-  const fail = (m) => { $("editErr").textContent = m; };
-  const ref = doc(db, "users", user.uid);
-  $("editSave").disabled = true;
-  try {
-    if (editKind === "name") {
-      const n = $("eName").value.trim(); if (n.length < 2) return fail("Please enter your name.");
-      await updateDoc(ref, { name: n }); profile.name = n; toast("Name updated");
-    }
-    if (editKind === "username") {
-      const u = $("eUser").value.trim().toLowerCase();
-      if (!userOk(u)) return fail("Username must be 3 to 20 small letters, numbers or _.");
-      if (u === profile.username) { dlg.close(); return; }
-      if ((await getDoc(doc(db, "usernames", u))).exists()) return fail("This username is taken.");
-      const batch = writeBatch(db);
-      batch.set(doc(db, "usernames", u), { uid: user.uid });
-      batch.delete(doc(db, "usernames", profile.username));
-      batch.update(ref, { username: u });
-      await batch.commit(); profile.username = u; toast("Username updated");
-    }
-    if (editKind === "pin" || editKind === "newpin") {
-      if (editKind === "pin" && (await hashPin($("p0").value, profile.pinSalt)) !== profile.pinHash) return fail("Current PIN is wrong.");
-      const p1 = $("p1").value, p2 = $("p2").value;
-      if (p1.length !== 4) return fail("PIN must be 4 digits.");
-      if (weakPin(p1)) return fail("Choose a harder PIN (not 1111 or 1234).");
-      if (p1 !== p2) return fail("The two PINs do not match.");
-      const salt = newSalt(), h = await hashPin(p1, salt);
-      await updateDoc(ref, { pinSalt: salt, pinHash: h }); profile.pinSalt = salt; profile.pinHash = h;
-      toast(editKind === "newpin" ? "New PIN saved" : "PIN changed");
-      if (editKind === "newpin") { unlocked = true; lastActive = Date.now(); }
-    }
-    dlg.close(); route();
-  } catch (e) { fail(niceError(e)); }
-  finally { $("editSave").disabled = false; }
-});
+function chooseTool(t){current=t;document.querySelectorAll('.tool-card').forEach(c=>c.classList.toggle('selected',c.dataset.tool===t));$('toolTitle').textContent=configs[t][0];$('toolDesc').textContent=configs[t][1];$('uploadTitle').textContent=configs[t][2];$('uploadHint').textContent=configs[t][3];$('trimControls').hidden=t!=='trim';$('thumbControls').hidden=t!=='thumb';$('compressControls').hidden=t!=='compress';video.hidden=t==='compress'||!video.src;file.accept=t==='compress'?'video/*':'video/*';status.textContent=configs[t][0]+' ready hai.'}
+document.querySelectorAll('.tool-card').forEach(c=>c.onclick=()=>chooseTool(c.dataset.tool));
+file.onchange=()=>{const f=file.files[0];if(!f)return;if(!f.type.startsWith('video/')){status.textContent='Please valid video file select karein.';return}if(video.src)URL.revokeObjectURL(video.src);video.src=URL.createObjectURL(f);video.hidden=false;$('export').disabled=true;$('capture').disabled=true;video.onloadedmetadata=()=>{$('start').value=0;$('end').value=video.duration.toFixed(1);$('frameTime').max=video.duration;$('end').max=video.duration;$('start').max=video.duration;$('export').disabled=current!=='trim';$('capture').disabled=current!=='thumb';status.textContent='Video loaded · Duration: '+video.duration.toFixed(1)+' seconds'}};
+$('reset').onclick=()=>{if(video.src){video.currentTime=0;$('start').value=0;$('end').value=video.duration.toFixed(1);status.textContent='Trim settings reset.'}};
+$('export').onclick=async()=>{if(!video.src)return;const s=Number($('start').value),e=Number($('end').value);if(!(s>=0&&e>s&&e<=video.duration)){status.textContent='Start/end time sahi set karein.';return}if(!video.captureStream&&!video.mozCaptureStream){status.textContent='Is browser mein video recording supported nahi hai. Chrome ya desktop browser try karein.';return}
+const streamFn=video.captureStream||video.mozCaptureStream;let stream,rec,chunks=[];try{video.pause();video.currentTime=s;await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error('Video seek timeout')),10000);video.onseeked=()=>{clearTimeout(timer);resolve()}});stream=streamFn.call(video);let mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(x=>MediaRecorder.isTypeSupported(x));if(!mime)throw new Error('WebM recording support nahi mila.');rec=new MediaRecorder(stream,{mimeType:mime});rec.ondataavailable=ev=>{if(ev.data.size)chunks.push(ev.data)};rec.onerror=()=>status.textContent='Recording mein error aaya.';rec.onstop=()=>{const blob=new Blob(chunks,{type:mime});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='clipcraft-trimmed.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);stream.getTracks().forEach(t=>t.stop());status.textContent='Export complete! WebM file download ho gayi.'};rec.start(250);video.currentTime=s;await video.play();status.textContent='Recording clip… '+s+'s se '+e+'s tak';const check=()=>{if(video.currentTime>=e||video.ended){video.pause();if(rec.state!=='inactive')rec.stop()}else if(rec.state!=='inactive')requestAnimationFrame(check)};requestAnimationFrame(check)}catch(err){if(rec&&rec.state!=='inactive')rec.stop();if(stream)stream.getTracks().forEach(t=>t.stop());status.textContent='Export nahi ho paya: '+err.message}};
+$('capture').onclick=async()=>{const t=Math.max(0,Math.min(Number($('frameTime').value)||0,video.duration));video.pause();video.currentTime=t;await new Promise(r=>video.onseeked=r);const [w,h]=$('thumbSize').value.split('x').map(Number),c=$('thumbCanvas'),ctx=c.getContext('2d');c.width=w;c.height=h;const scale=Math.max(w/video.videoWidth,h/video.videoHeight),sw=w/scale,sh=h/scale,sx=(video.videoWidth-sw)/2,sy=(video.videoHeight-sh)/2;ctx.drawImage(video,sx,sy,sw,sh,0,0,w,h);thumbReady=true;$('downloadThumb').disabled=false;status.textContent='Thumbnail ready · '+w+' × '+h};
+$('downloadThumb').onclick=()=>{if(!thumbReady)return;$('thumbCanvas').toBlob(blob=>{const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='clipcraft-thumbnail.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),10000)},'image/png')};
+$('imageFile').onchange=()=>{const f=$('imageFile').files[0];if(!f)return;if(!f.type.startsWith('image/')){status.textContent='Valid image choose karein.';return}imageObject=new Image();imageObject.onload=()=>{$('compressBtn').disabled=false;status.textContent='Image loaded · '+imageObject.width+' × '+imageObject.height};imageObject.src=URL.createObjectURL(f)};
+$('quality').oninput=()=> $('qualityText').textContent=$('quality').value+'%';
+$('compressBtn').onclick=()=>{if(!imageObject)return;const c=document.createElement('canvas');c.width=imageObject.width;c.height=imageObject.height;c.getContext('2d').drawImage(imageObject,0,0);const type=$('format').value,q=Number($('quality').value)/100;c.toBlob(blob=>{if(!blob){status.textContent='Image export nahi ho paya.';return}const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='clipcraft-image.'+(type==='image/jpeg'?'jpg':type==='image/png'?'png':'webp');a.click();setTimeout(()=>URL.revokeObjectURL(u),10000);status.textContent='Done · Output size: '+(blob.size/1024).toFixed(1)+' KB'},type,type==='image/png'?undefined:q)};
 </script>
-</body>
-</html>
+</body></html>
